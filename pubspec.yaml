@@ -3,6 +3,10 @@ description: Compact Flutter layouts for common widget combinations.
 version: 0.1.0
 repository: https://github.com/kuyazee/low_level_widgets
 topics: [flutter, widgets, layout]
+screenshots:
+  - description: Shopping list with InsetColumn, 16 px padding, and 8 px gaps.
+    path: screenshots/inset-column.png
+
 environment:
   sdk: ^3.5.0
   flutter: '>=3.24.0'
