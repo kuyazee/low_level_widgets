@@ -1,6 +1,9 @@
 # low_level_widgets
 
-Use `InsetColumn` to write a padded Flutter column without nesting `Padding` or adding spacers between children.
+Add padding and equal gaps between children to a Flutter `Column` with `InsetColumn`.
+
+[![pub package](https://img.shields.io/pub/v/low_level_widgets.svg)](https://pub.dev/packages/low_level_widgets)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
 ## Quick start
 
@@ -18,6 +21,27 @@ const shoppingList = InsetColumn(
   padding: EdgeInsets.all(16),
   gap: 8,
   children: [Text('Shopping list'), Text('Milk'), Text('Tea')],
+);
+```
+
+## The same layout with Padding and Column
+
+This version wraps the `Column` in `Padding` and puts a `SizedBox` between children:
+
+```dart
+const shoppingList = Padding(
+  padding: EdgeInsets.all(16),
+  child: Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text('Shopping list'),
+      SizedBox(height: 8),
+      Text('Milk'),
+      SizedBox(height: 8),
+      Text('Tea'),
+    ],
+  ),
 );
 ```
 

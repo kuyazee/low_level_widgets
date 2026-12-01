@@ -36,7 +36,13 @@ jobs:
             404) echo "The first release needs a manual publish and pub.dev setup."; exit 1 ;;
             *) echo "pub.dev returned HTTP $code"; exit 1 ;;
           esac
-          published="$(jq -r --arg v "$version" 'any(.versions[]; .version == $v)' "$RUNNER_TEMP/package.json")"
+          published="$(jq -ers --arg v "$version" '
+            if length == 1 and (.[0].name == "low_level_widgets") and
+               (.[0].versions | type == "array" and length > 0 and
+                all(.[]; (.version | type) == "string"))
+            then (any(.[0].versions[]; .version == $v) | tostring)
+            else error("unexpected pub.dev package record") end
+          ' "$RUNNER_TEMP/package.json")"
           echo "published=$published" >> "$GITHUB_OUTPUT"
 
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2

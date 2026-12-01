@@ -1,6 +1,6 @@
 name: low_level_widgets
-description: Compact Flutter layouts for common widget combinations.
-version: 0.1.0
+description: "Add outer padding and equal spacing between children to a Flutter Column with InsetColumn, without extra layout widgets."
+version: 0.1.1
 repository: https://github.com/kuyazee/low_level_widgets
 topics: [flutter, widgets, layout]
 screenshots:
