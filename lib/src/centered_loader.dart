@@ -1,3 +1,5 @@
+// package:material_ui needs Flutter 3.47 or later, and this package supports 3.24.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// A [CircularProgressIndicator] centered in the space it is given.
