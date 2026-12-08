@@ -145,18 +145,18 @@ ConditionalWrapper(
 
 ## Use with AI coding agents
 
-The package ships an agent skill in `skills/low-level-widgets/`. It tells a coding agent which widget replaces which nesting, so the agent writes `InsetColumn` instead of `Padding` > `Column` with `SizedBox` gaps.
+Copy `skills/low-level-widgets/` into your agent's skills folder:
 
-`SKILL.md` is under 500 tokens. Parameter details sit in four files under `references/`, and the agent opens only the one for the widget group it needs.
-
-To add it to a Claude Code project, copy the folder into `.claude/skills/`. Other agents that read the Agent Skills format use their own skills folder.
+| Agent | Folder |
+| --- | --- |
+| Codex, Cursor | `.agents/skills/` |
+| GitHub Copilot | `.github/skills/` |
+| Claude Code | `.claude/skills/` |
 
 ```sh
-mkdir -p .claude/skills
-cp -r ~/.pub-cache/hosted/pub.dev/low_level_widgets-0.2.0/skills/low-level-widgets .claude/skills/
+mkdir -p .agents/skills
+cp -r ~/.pub-cache/hosted/pub.dev/low_level_widgets-0.2.0/skills/low-level-widgets .agents/skills/
 ```
-
-That path is the default pub cache on macOS and Linux. The folder is also in the GitHub repository.
 
 ## Platform support
 
