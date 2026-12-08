@@ -3,6 +3,8 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+// package:material_ui needs Flutter 3.47 or later, and this package supports 3.24.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';

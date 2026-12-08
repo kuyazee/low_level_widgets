@@ -1,3 +1,5 @@
+// package:material_ui needs Flutter 3.47 or later, and this package supports 3.24.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:low_level_widgets/low_level_widgets.dart';
 
