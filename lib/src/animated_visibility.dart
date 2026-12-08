@@ -1,23 +1,31 @@
 import 'package:flutter/widgets.dart';
 
-/// Fades a child in or out while keeping its state alive.
+/// Fades a child in or out while keeping its state.
 ///
-/// When [isVisible] is false the child is hidden from the accessibility tree
-/// and faded to zero opacity, but its subtree stays mounted so animations
-/// and controllers survive.
+/// While [isVisible] is false the child is faded out, takes no space, and
+/// is skipped by hit testing and accessibility. Its subtree stays mounted,
+/// so controllers and animations inside it keep running.
 class AnimatedVisibility extends StatelessWidget {
+  /// Creates a widget that fades [child] when [isVisible] changes.
   const AnimatedVisibility({
     super.key,
     required this.isVisible,
-    required this.child,
     this.duration = const Duration(milliseconds: 500),
     this.curve = Curves.fastOutSlowIn,
+    required this.child,
   });
 
+  /// Whether the child is shown.
   final bool isVisible;
-  final Widget child;
+
+  /// How long the fade takes.
   final Duration duration;
+
+  /// The easing of the fade.
   final Curve curve;
+
+  /// The widget to show or hide.
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {

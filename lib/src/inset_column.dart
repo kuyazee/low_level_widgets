@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import 'spaced_children.dart';
+
 /// A start-aligned column with outer padding and equal gaps between children.
 ///
 /// Takes the height of its contents within the constraints from its parent.
@@ -9,6 +11,8 @@ class InsetColumn extends StatelessWidget {
     super.key,
     this.padding = EdgeInsets.zero,
     this.gap = 0,
+    this.separator,
+    this.mainAxisAlignment = MainAxisAlignment.start,
     this.crossAxisAlignment = CrossAxisAlignment.start,
     this.mainAxisSize = MainAxisSize.min,
     required this.children,
@@ -20,10 +24,19 @@ class InsetColumn extends StatelessWidget {
   /// Vertical distance between adjacent children, in logical pixels.
   final double gap;
 
-  /// How children are aligned on the cross axis.
+  /// A widget placed between adjacent children, such as a divider.
+  ///
+  /// When set, [gap] is applied on both sides of it.
+  final Widget? separator;
+
+  /// How children are placed along the vertical axis.
+  final MainAxisAlignment mainAxisAlignment;
+
+  /// How children are aligned horizontally.
   final CrossAxisAlignment crossAxisAlignment;
 
-  /// How much vertical space the column should occupy.
+  /// Whether the column takes the height of its children or all the height
+  /// it is given.
   final MainAxisSize mainAxisSize;
 
   /// Widgets laid out from top to bottom.
@@ -34,14 +47,15 @@ class InsetColumn extends StatelessWidget {
     return Padding(
       padding: padding,
       child: Column(
+        mainAxisAlignment: mainAxisAlignment,
         mainAxisSize: mainAxisSize,
         crossAxisAlignment: crossAxisAlignment,
-        children: [
-          for (var i = 0; i < children.length; i++) ...[
-            if (i > 0 && gap > 0) SizedBox(height: gap),
-            children[i],
-          ],
-        ],
+        children: spacedChildren(
+          children: children,
+          axis: Axis.vertical,
+          gap: gap,
+          separator: separator,
+        ),
       ),
     );
   }

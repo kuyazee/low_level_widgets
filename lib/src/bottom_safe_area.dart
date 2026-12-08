@@ -1,16 +1,17 @@
 import 'package:flutter/widgets.dart';
 
-/// A zero-size widget that reserves the bottom safe-area inset.
+/// An empty widget as tall as the bottom safe-area inset.
 ///
-/// Drop it at the end of a scrollable list so the last item clears the
-/// home indicator or navigation bar.
+/// Put it last in a scrolling column so the final item clears the home
+/// indicator or the system navigation bar.
 class BottomSafeArea extends StatelessWidget {
+  /// Creates a spacer for the bottom inset, at least [minimum] tall.
   const BottomSafeArea({
     super.key,
     this.minimum = 20,
-  });
+  }) : assert(minimum >= 0);
 
-  /// The smallest bottom padding to apply, in logical pixels.
+  /// The smallest height, in logical pixels, used when the inset is smaller.
   final double minimum;
 
   @override

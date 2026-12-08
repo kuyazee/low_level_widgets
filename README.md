@@ -1,17 +1,19 @@
 # low_level_widgets
 
-Add padding and equal gaps between children to a Flutter `Column` with `InsetColumn`.
+Small Flutter widgets that replace repetitive Padding, SizedBox, SingleChildScrollView and SafeArea nesting.
 
 [![pub package](https://img.shields.io/pub/v/low_level_widgets.svg)](https://pub.dev/packages/low_level_widgets)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
 ## Quick start
 
-From your Flutter app:
+Install the package:
 
 ```sh
 flutter pub add low_level_widgets
 ```
+
+Build a padded column with equal gaps:
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -24,9 +26,7 @@ const shoppingList = InsetColumn(
 );
 ```
 
-## The same layout with Padding and Column
-
-This version wraps the `Column` in `Padding` and puts a `SizedBox` between children:
+The same layout with standard Flutter widgets:
 
 ```dart
 const shoppingList = Padding(
@@ -45,19 +45,115 @@ const shoppingList = Padding(
 );
 ```
 
-## Layout
+## Usage
 
-Children line up at the start edge for the current text direction. The gap appears only between children. Use `EdgeInsetsDirectional` when the leading and trailing padding should swap in a right-to-left layout.
+### Examples
 
-Like a `Column`, `InsetColumn` lays out every child and doesn't scroll. Use a `ListView.builder` for a long scrolling list.
+Add a separator between items in an `InsetColumn`:
+
+```dart
+const settings = InsetColumn(
+  gap: 12,
+  separator: Divider(height: 1),
+  children: [Text('Account'), Text('Notifications'), Text('Privacy')],
+);
+```
+
+Fill the viewport when content is short, while letting taller content scroll:
+
+```dart
+ScrollableColumn(
+  fillViewport: true,
+  padding: const EdgeInsets.all(24),
+  children: [
+    const Text('Welcome'),
+    const Spacer(),
+    FilledButton(onPressed: onStart, child: const Text('Get started')),
+    const BottomSafeArea(),
+  ],
+)
+```
+
+Block input over a form while saving:
+
+```dart
+BlockingOverlay(
+  isBlocking: isSaving,
+  indicator: const CenteredLoader(size: 32),
+  child: form,
+)
+```
+
+Wrap a child only when a condition is true:
+
+```dart
+ConditionalWrapper(
+  condition: isTappable,
+  wrapper: (context, child) => GestureDetector(onTap: onTap, child: child),
+  child: const Text('Open'),
+)
+```
+
+### Layout
+
+| Widget | What it does |
+| --- | --- |
+| `InsetColumn` | Column with outer padding, equal gaps, and an optional separator between children. Start-aligned and as tall as its children by default. |
+| `InsetRow` | Row with outer padding, equal gaps, and an optional separator. |
+| `MaxWidthBox` | Limits a child to a maximum width and aligns it (top center by default). For tablets, desktop and web. |
+| `CircleBox` | Fixed-size filled circle with a centered child, clipped to the circle, with an optional border. |
+| `ConditionalWrapper` | Wraps a child with a builder only when a condition is true, with an optional fallback builder. |
+
+### Scrolling
+
+| Widget | What it does |
+| --- | --- |
+| `ScrollableColumn` | Column in a `SingleChildScrollView`, with `gap`, `padding` and an optional always-visible scrollbar. `ScrollableColumn.expanded` fills a parent `Column`. `fillViewport` makes `Spacer` and `spaceBetween` work while long content still scrolls. |
+| `ScrollableRow` | Horizontal `SingleChildScrollView` with a `Row`, `gap` and `padding` that scrolls with the content. |
+| `ScrollableBox` | Fixed-size `SizedBox` inside a `SingleChildScrollView`. |
+| `SliverGap` | Empty space between slivers in a `CustomScrollView`. Follows the scroll direction. |
+| `KeepAliveWrapper` | Keeps a child's state when it scrolls out of a lazy list or `PageView`. |
+| `NoOverscrollIndicator` | Removes the overscroll glow or stretch below it. |
+
+### Safe areas
+
+| Widget | What it does |
+| --- | --- |
+| `PaddedSafeArea` | `SafeArea` plus padding inside it. |
+| `TopSafeArea` | Empty widget as tall as the top inset, with an optional minimum. |
+| `BottomSafeArea` | Empty widget as tall as the bottom inset, minimum 20 by default. |
+
+### Text
+
+| Widget | What it does |
+| --- | --- |
+| `PaddedText` | `Text` with padding. Takes the same arguments as `Text`. |
+
+### Interaction and state
+
+| Widget | What it does |
+| --- | --- |
+| `KeyboardDismisser` | Closes the keyboard when you tap outside a text field. |
+| `Disabled` | Fades a child and blocks taps while disabled. |
+| `PressScale` | Shrinks a child slightly while pressed, then calls `onTap` without showing a ripple. |
+| `AnimatedVisibility` | Fades a child in and out and keeps its state while hidden. |
+| `BlockingOverlay` | Shows a tinted barrier over a child that blocks input while a flag is true, with an optional centered indicator. |
+| `CenteredLoader` | Centers a `CircularProgressIndicator` in its space, with optional size, stroke width and color. |
 
 ## Platform support
 
-Works wherever Flutter widgets run. Requires Flutter 3.24 or later and Dart 3.5 or later in the Dart 3 series.
+Requires Flutter 3.24 or later and Dart 3.5 or later. Works wherever Flutter widgets run.
+
+## Limits
+
+- `InsetColumn`, `InsetRow`, `ScrollableColumn` and `ScrollableRow` lay out every child. Use `ListView.builder` for long lists.
+- `fillViewport` measures children with `IntrinsicHeight`, so keep that column short. It has no effect when the parent gives unbounded height.
+- `CenteredLoader` imports Material. Every other widget only needs `package:flutter/widgets.dart`.
+- `SliverGap` has the same name as a widget in the `gap` package. If you use both, hide one: `import 'package:gap/gap.dart' hide SliverGap;`
 
 ## Contributing
 
-Run these checks from the package directory:
+Run these from the package directory:
 
 ```sh
 flutter pub get
@@ -67,7 +163,9 @@ flutter analyze
 flutter test
 ```
 
-To see the shopping list in Chrome:
+Every public member needs a doc comment; `flutter analyze` fails without one.
+
+To run the example app in Chrome:
 
 ```sh
 cd example
@@ -76,4 +174,4 @@ flutter run -d chrome
 
 ## Licence
 
-[MIT](LICENSE)
+MIT. See [LICENSE](LICENSE).

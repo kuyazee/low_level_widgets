@@ -1,15 +1,40 @@
 ## 0.2.0
 
+Layout:
+
 - Add `InsetRow`: a row with outer padding and equal gaps between children.
-- Add `AnimatedVisibility`: fade a child in or out while keeping its state alive.
-- Add `BottomSafeArea`: a zero-size widget that reserves the bottom safe-area inset.
-- Add `KeyboardDismisser`: tap outside a text field to dismiss the keyboard.
-- Add `PaddedSafeArea`: a SafeArea with an inner Padding in one widget.
-- Add `PaddedText`: a Text wrapped in Padding.
-- Add `ScrollableBox`: a SingleChildScrollView wrapping a SizedBox.
-- Add `ScrollableColumn`: a Column inside a SingleChildScrollView with optional scrollbar.
-- Add `crossAxisAlignment` and `mainAxisSize` parameters to `InsetColumn`.
-- Move widget source files to `lib/src/` and re-export from the barrel.
+- Add `separator`, `mainAxisAlignment`, `crossAxisAlignment` and `mainAxisSize` to `InsetColumn`.
+- Add `MaxWidthBox`: limit a child to a maximum width.
+- Add `CircleBox`: a fixed-size circle with a centered child.
+- Add `ConditionalWrapper`: wrap a child only when a condition is true.
+
+Scrolling:
+
+- Add `ScrollableColumn`, with `gap`, an optional scrollbar, `ScrollableColumn.expanded` and `fillViewport`.
+- Add `ScrollableRow`: a horizontally scrolling row with gaps.
+- Add `ScrollableBox`: a fixed-size box that scrolls when the screen is smaller.
+- Add `SliverGap`: space between slivers along the scroll direction.
+- Add `KeepAliveWrapper`: keep a child's state in lazy lists and page views.
+- Add `NoOverscrollIndicator`: remove the overscroll glow or stretch.
+
+Safe areas and text:
+
+- Add `PaddedSafeArea`, `TopSafeArea` and `BottomSafeArea`.
+- Add `PaddedText`: a `Text` with padding.
+
+Interaction and state:
+
+- Add `KeyboardDismisser`: tap outside a text field to close the keyboard.
+- Add `Disabled`: fade a child and block taps on it.
+- Add `PressScale`: shrink a child while pressed.
+- Add `AnimatedVisibility`: fade a child in or out and keep its state.
+- Add `BlockingOverlay`: block input with a tinted barrier and an optional indicator.
+- Add `CenteredLoader`: a centered `CircularProgressIndicator`.
+
+Docs:
+
+- Document every public member. `flutter analyze` now fails on a missing doc comment.
+- Rewrite the README and the example app to cover every widget.
 
 ## 0.1.2
 
