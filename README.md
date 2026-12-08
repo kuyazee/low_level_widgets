@@ -96,6 +96,8 @@ ConditionalWrapper(
 
 ### Layout
 
+![Layout widgets](screenshots/layout.png)
+
 | Widget | What it does |
 | --- | --- |
 | `InsetColumn` | Column with outer padding, equal gaps, and an optional separator between children. Start-aligned and as tall as its children by default. |
@@ -106,6 +108,8 @@ ConditionalWrapper(
 
 ### Scrolling
 
+![Scrolling widgets](screenshots/scrolling.png)
+
 | Widget | What it does |
 | --- | --- |
 | `ScrollableColumn` | Column in a `SingleChildScrollView`, with `gap`, `padding` and an optional always-visible scrollbar. `ScrollableColumn.expanded` fills a parent `Column`. `fillViewport` makes `Spacer` and `spaceBetween` work while long content still scrolls. |
@@ -115,21 +119,20 @@ ConditionalWrapper(
 | `KeepAliveWrapper` | Keeps a child's state when it scrolls out of a lazy list or `PageView`. |
 | `NoOverscrollIndicator` | Removes the overscroll glow or stretch below it. |
 
-### Safe areas
+### Safe areas and text
+
+![Safe area and text widgets](screenshots/safe_areas.png)
 
 | Widget | What it does |
 | --- | --- |
 | `PaddedSafeArea` | `SafeArea` plus padding inside it. |
 | `TopSafeArea` | Empty widget as tall as the top inset, with an optional minimum. |
 | `BottomSafeArea` | Empty widget as tall as the bottom inset, minimum 20 by default. |
-
-### Text
-
-| Widget | What it does |
-| --- | --- |
 | `PaddedText` | `Text` with padding. Takes the same arguments as `Text`. |
 
 ### Interaction and state
+
+![Interaction and state widgets](screenshots/interaction.png)
 
 | Widget | What it does |
 | --- | --- |
@@ -139,6 +142,21 @@ ConditionalWrapper(
 | `AnimatedVisibility` | Fades a child in and out and keeps its state while hidden. |
 | `BlockingOverlay` | Shows a tinted barrier over a child that blocks input while a flag is true, with an optional centered indicator. |
 | `CenteredLoader` | Centers a `CircularProgressIndicator` in its space, with optional size, stroke width and color. |
+
+## Use with AI coding agents
+
+The package ships an agent skill in `skills/low-level-widgets/`. It tells a coding agent which widget replaces which nesting, so the agent writes `InsetColumn` instead of `Padding` > `Column` with `SizedBox` gaps.
+
+`SKILL.md` is under 500 tokens. Parameter details sit in four files under `references/`, and the agent opens only the one for the widget group it needs.
+
+To add it to a Claude Code project, copy the folder into `.claude/skills/`. Other agents that read the Agent Skills format use their own skills folder.
+
+```sh
+mkdir -p .claude/skills
+cp -r ~/.pub-cache/hosted/pub.dev/low_level_widgets-0.2.0/skills/low-level-widgets .claude/skills/
+```
+
+That path is the default pub cache on macOS and Linux. The folder is also in the GitHub repository.
 
 ## Platform support
 

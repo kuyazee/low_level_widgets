@@ -35,6 +35,8 @@ Docs:
 
 - Document every public member. `flutter analyze` now fails on a missing doc comment.
 - Rewrite the README and the example app to cover every widget.
+- Add pictures of every widget to the README, rendered from the widgets by `tool/readme_images_test.dart`.
+- Ship an agent skill in `skills/low-level-widgets/` for AI coding agents.
 
 ## 0.1.2
 

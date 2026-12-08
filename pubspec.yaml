@@ -4,6 +4,14 @@ version: 0.2.0
 repository: https://github.com/kuyazee/low_level_widgets
 topics: [flutter, widgets, layout]
 screenshots:
+  - description: Layout widgets InsetColumn, InsetRow, MaxWidthBox, CircleBox and ConditionalWrapper.
+    path: screenshots/layout.png
+  - description: Scrolling widgets ScrollableColumn, ScrollableRow, ScrollableBox, SliverGap, KeepAliveWrapper and NoOverscrollIndicator.
+    path: screenshots/scrolling.png
+  - description: Safe area and text widgets PaddedSafeArea, TopSafeArea, BottomSafeArea and PaddedText.
+    path: screenshots/safe_areas.png
+  - description: Interaction widgets KeyboardDismisser, Disabled, PressScale, AnimatedVisibility, BlockingOverlay and CenteredLoader.
+    path: screenshots/interaction.png
   - description: Shopping list with InsetColumn, 16 px padding, and 8 px gaps.
     path: screenshots/inset-column.png
 
