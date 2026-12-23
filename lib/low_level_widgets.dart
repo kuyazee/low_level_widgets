@@ -3,6 +3,7 @@ library;
 
 export 'src/animated_visibility.dart';
 export 'src/blocking_overlay.dart';
+export 'src/bottom_bar_padding.dart';
 export 'src/bottom_safe_area.dart';
 export 'src/centered_loader.dart';
 export 'src/circle_box.dart';

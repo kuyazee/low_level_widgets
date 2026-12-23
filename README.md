@@ -127,6 +127,7 @@ ConditionalWrapper(
 | --- | --- |
 | `PaddedSafeArea` | `SafeArea` plus padding inside it. |
 | `TopSafeArea` | Empty widget as tall as the top inset, with an optional minimum. |
+| `BottomBarPadding` | Wrap a floating bar to sit closer to the iOS home indicator and clear system navigation on Android. |
 | `BottomSafeArea` | Empty widget as tall as the bottom inset, minimum 20 by default. |
 | `PaddedText` | `Text` with padding. Takes the same arguments as `Text`. |
 
@@ -155,7 +156,7 @@ Copy `skills/low-level-widgets/` into your agent's skills folder:
 
 ```sh
 mkdir -p .agents/skills
-cp -r ~/.pub-cache/hosted/pub.dev/low_level_widgets-0.2.0/skills/low-level-widgets .agents/skills/
+cp -r ~/.pub-cache/hosted/pub.dev/low_level_widgets-0.3.0/skills/low-level-widgets .agents/skills/
 ```
 
 ## Platform support

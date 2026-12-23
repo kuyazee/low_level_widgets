@@ -28,6 +28,7 @@ Scrolling (`references/scrolling.md`)
 Safe areas and text (`references/safe-areas-text.md`)
 - SafeArea > Padding: `PaddedSafeArea`
 - inset spacer at top or bottom of a column: `TopSafeArea`, `BottomSafeArea`
+- floating navigation above the home indicator: `BottomBarPadding`
 - Padding > Text: `PaddedText`
 
 Interaction (`references/interaction.md`)

@@ -1,3 +1,8 @@
+## 0.3.0
+
+- Add `BottomBarPadding` for floating bars. It keeps the bar close to the iOS home indicator and above the full Android navigation area.
+- Use `BottomBarPadding.insetsOf(context)` to leave room for the last item in a scroll view.
+
 ## 0.2.0
 
 Layout:

@@ -1,6 +1,6 @@
 name: low_level_widgets
 description: "Small Flutter widgets that replace common nesting: padded columns and rows with gaps, scroll views, safe-area spacers, overlays and touch feedback."
-version: 0.2.0
+version: 0.3.0
 repository: https://github.com/kuyazee/low_level_widgets
 topics: [flutter, widgets, layout]
 screenshots:
